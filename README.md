@@ -1,23 +1,3 @@
-# Oracle Pluggable Databases (PDB) Management — Assignment II
-
-**Course:** Database Development with PL/SQL (INSY 8311)  
-**Instructor:** Eric Maniraguha | eric.maniraguha@auca.ac.rw  
-**Student:** Benitha  
-**Student ID:** 28747  
-**Assignment Date:** February 9, 2026  
-**Deadline:** Monday, February 16, 2026
-
----
-
-## Submission Information
-
-| Item | Value |
-|------|--------|
-| **Repository Link** | [GitHub URL] *(Update after pushing to GitHub)* |
-| **PDB Name Created** | `be_pdb_28747` |
-| **Issues Encountered** | No *(Update to Yes if you had any)* |
-
----
 
 ## Overview of Tasks
 
@@ -33,8 +13,7 @@ This assignment demonstrates practical Oracle Multitenant skills:
 ## Oracle Environment Used
 
 - **Oracle Database:** Multitenant Architecture (CDB with PDBs)
-- **Tools:** SQL*Plus / SQL Developer, Oracle Enterprise Manager (OEM)
-- **Platform:** *(e.g., Windows 10/11, Oracle 19c/21c — specify your version)*
+- **Tools:** SQL Developer, Oracle Enterprise Manager (OEM)
 
 ---
 
@@ -54,12 +33,19 @@ This assignment demonstrates practical Oracle Multitenant skills:
 4. Created the user `benitha_plsqlauca_28747` and granted `CONNECT` and `RESOURCE`.
 5. Verified the user with a query on `dba_users`.
 
-### Evidence
+### Evidence — Screenshots
 
-- Screenshots are in the `screenshots/` folder:
-  - PDB creation command and result
-  - PDB open state (e.g., `SHOW PDBS` or `v$pdbs`)
-  - User created inside the PDB (username clearly visible)
+**PDB creation command and result**
+
+![PDB creation command](screenshots/PDB%20creation%20command.png)
+
+**PDB open state**
+
+![PDB open state](screenshots/PDB%20open%20state.png)
+
+**User created inside the PDB (username visible)**
+
+![User created inside the PDB](screenshots/User%20created%20inside%20the%20PDB.png)
 
 ---
 
@@ -78,9 +64,15 @@ This assignment demonstrates practical Oracle Multitenant skills:
 5. Dropped the PDB and datafiles: `DROP PLUGGABLE DATABASE be_to_delete_pdb_28747 INCLUDING DATAFILES`.
 6. Confirmed deletion by querying `v$pdbs` again.
 
-### Evidence
+### Evidence — Screenshots
 
-- Screenshots in `screenshots/` showing creation and deletion commands and their results.
+**Temporary PDB creation**
+
+![Temporary PDB creation](screenshots/Temporary%20PDB%20creation.png)
+
+**PDB deletion (commands and results)**
+
+![PDB deletion](screenshots/PDB%20deletion%20Commands%20and%20results.png)
 
 ---
 
@@ -92,27 +84,27 @@ This assignment demonstrates practical Oracle Multitenant skills:
 2. Accessed OEM via browser (typically `https://localhost:5500/em` or your configured URL).
 3. Verified the dashboard shows the Oracle environment and completed PDB tasks, with username visible.
 
-### Evidence
+### Evidence — Screenshot
 
-- Clear screenshot of the OEM dashboard in `screenshots/`.
+**OEM dashboard**
+
+![OEM dashboard](screenshots/OEM%20dashboard.png)
 
 ---
 
 ## Task 4: Documentation & Reporting
 
-This README and the repository structure satisfy the documentation requirement. The repository is public and includes:
+This README is the single documentation for the assignment. The repository is public and includes:
 
-- This **README.md** with overview, environment, task explanations, and integrity statement.
-- **screenshots/** folder with evidence for Tasks 1, 2, and 3.
+- This **README.md** with overview, environment, task explanations, embedded screenshots, and integrity statement.
+- **screenshots/** folder containing the evidence images (embedded above).
 - **be_pdb_28747.sql** with the SQL commands used for the assignment.
 
 ---
 
 ## Challenges Faced and Solutions
 
-*(Describe any issues you encountered and how you resolved them. If none, you may write: "No significant challenges; all tasks were completed as per the assignment instructions.")*
-
-- **Example:** If OEM was not accessible, checking the HTTPS port with `DBMS_XDB_CONFIG.GETHTTPSPORT()` and setting it with `SETHTTPSPORT(5500)` resolved the issue.
+I got an "Invalid Container Name" error when trying to log into Oracle Enterprise Manager for my PDB. I fixed it by leaving the Container Name field blank and logging in as SYS to the main database first. Once logged in, I could access my PDB from there.
 
 ---
 
@@ -126,25 +118,30 @@ I declare that this assignment is my own work, completed individually. I have fo
 
 ```
 oracle_pdb_ass_II_28747_Benitha/
-├── README.md                 # This file
+├── README.md                 # This file (includes all documentation and screenshot references)
 ├── be_pdb_28747.sql          # SQL scripts for Tasks 1, 2, 3
-└── screenshots/              # Evidence screenshots
-    ├── task1_pdb_creation.png
-    ├── task1_pdb_open.png
-    ├── task1_user_created.png
-    ├── task2_pdb_creation.png
-    ├── task2_pdb_deletion.png
-    └── task3_oem_dashboard.png
+└── screenshots/              # Evidence screenshots (embedded in README above)
+    ├── PDB creation command.png
+    ├── PDB open state.png
+    ├── User created inside the PDB.png
+    ├── Temporary PDB creation.png
+    ├── PDB deletion Commands and results.png
+    └── OEM dashboard.png
 ```
-
----
 
 ## Final Checklist
 
-- [x] Correct PDB names used (`be_pdb_28747`, `be_to_delete_pdb_28747`)
-- [x] User `benitha_plsqlauca_28747` created inside the PDB
-- [x] Temporary PDB created and deleted
-- [ ] OEM dashboard screenshot added to `screenshots/`
-- [ ] GitHub repository set to **PUBLIC**
-- [x] README clear and professional
-- [ ] Submit via Google Form before deadline with Repository Link, PDB Name, and Issues Encountered
+✅ Correct PDB names used (be_pdb_28747, be_to_delete_pdb_28747)
+
+✅ User created inside the PDB (benitha_plsqlauca_28747)
+
+✅ Temporary PDB created and deleted
+
+✅ OEM dashboard screenshot included (in screenshots/ folder)
+
+✅ GitHub repository is PUBLIC
+
+✅ README is clear and professional
+
+✅ Deadline respected
+
